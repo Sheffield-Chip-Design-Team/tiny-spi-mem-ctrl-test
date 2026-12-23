@@ -4,6 +4,31 @@
 
 - [Project datasheet](docs/info.md)
 
+## Layout
+
+The layout submitted to Tiny Tapeout ([`tinytapeout-sky-26b`](https://github.com/TinyTapeout/tinytapeout-sky-26b/tree/main/projects/tt_um_enjimneering_spi_mem), built from commit `e0c2be5`), 161.00 × 111.52 µm (1x1 tile) in SKY130:
+
+<p align="center"><img src="docs/layout/all_layers.png" width="640" alt="Full layout, all metal layers"></p>
+
+Cells dark grey, Metal1 light grey, Metal2 orange, Metal3 red, Metal4 purple, vias white.
+
+| Cells and Metal1 | Metal2 | Metal3 |
+|---|---|---|
+| <img src="docs/layout/layer_cells_M1.png" width="260" alt="Cells and Metal1"> | <img src="docs/layout/layer_M2.png" width="260" alt="Metal2"> | <img src="docs/layout/layer_M3.png" width="260" alt="Metal3"> |
+| **Metal4** | **Vias** |  |
+| <img src="docs/layout/layer_M4.png" width="260" alt="Metal4"> | <img src="docs/layout/vias.png" width="260" alt="Vias"> |  |
+
+Metal4 is the top metal in this layout. The cells image includes the local interconnect. The vias image shows Via1 to Via3 together, each drawn up
+to 0.11 µm wider per side, because a via is too small to see at this scale.
+
+### Power network
+
+VPWR red, VGND blue. The Metal4 straps run vertically and feed the Metal1 rails of the cell rows through via stacks.
+
+<p align="center"><img src="docs/layout/power.png" width="640" alt="Power network"></p>
+
+The images are made with [`docs/layout/render_layout.py`](docs/layout/render_layout.py) (KLayout).
+
 ## Overview
 
 This design reads bytes from an external SPI RAM (23LC512-style read command `0x03`) and exposes the data either directly on `uo_out` (SPI mode) or as a 6‑bit RGB value alongside VGA timing signals (VGA mode). The VGA timing core generates 640x480 @ 60 Hz sync signals.
