@@ -3,7 +3,7 @@ project:
   title:        "SPI Memory Test"      # Project title
   author:       "James Ashie Kotey"      # Your name
   discord:      "Enjimneering"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "SPI RAM reader with VGA timing output"      # One line description of what your project does
+  description:  "Reads bytes from an external SPI RAM (23LC512) and shows them on the outputs"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     25000000      # Clock frequency in Hz (or 0 if not applicable)
 
@@ -28,21 +28,21 @@ pinout:
   ui[0]: "MODE (0=SPI, 1=VGA)"
   ui[1]: "SPI_START"
   ui[2]: "SPI_LAST"
-  ui[3]: "SPI_RST "
-  ui[4]: "ADDR_HI[0] / VGA_RST"
-  ui[5]: "ADDR_HI[1]"
-  ui[6]: "ADDR_HI[2]"
-  ui[7]: "ADDR_HI[3]"
+  ui[3]: "SPI_RST"
+  ui[4]: "ADDR[12] / VGA_RST"
+  ui[5]: "ADDR[13]"
+  ui[6]: "ADDR[14]"
+  ui[7]: "ADDR[15]"
 
   # Outputs
-  uo[0]: "SPI_DATA[0] / VGA_R1"
-  uo[1]: "SPI_DATA[1] / VGA_G1"
-  uo[2]: "SPI_DATA[2] / VGA_B1"
-  uo[3]: "SPI_DATA[3] / VGA_VSYNC"
-  uo[4]: "SPI_DATA[4] / VGA_R0"
-  uo[5]: "SPI_DATA[5] / VGA_G0"
-  uo[6]: "SPI_DATA[6] / VGA_B0"
-  uo[7]: "SPI_DATA[7] / VGA_HSYNC"
+  uo[0]: "SPI_DATA[0] / R1"
+  uo[1]: "SPI_DATA[1] / G1"
+  uo[2]: "SPI_DATA[2] / B1"
+  uo[3]: "SPI_DATA[3] / VSYNC"
+  uo[4]: "SPI_DATA[4] / R0"
+  uo[5]: "SPI_DATA[5] / G0"
+  uo[6]: "SPI_DATA[6] / B0"
+  uo[7]: "SPI_DATA[7] / HSYNC"
 
   # Bidirectional pins
   uio[0]: "SPI_CS_N"
