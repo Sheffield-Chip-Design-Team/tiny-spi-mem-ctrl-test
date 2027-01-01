@@ -1,4 +1,9 @@
-# SPI Memory Test
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/spi-memory-test-dark.svg">
+    <img src="docs/logo/spi-memory-test-light.svg" width="478" alt="SPI Memory Test">
+  </picture>
+</h1>
 
 [![Tests](../../actions/workflows/test.yaml/badge.svg)](../../actions/workflows/test.yaml) [![Layout](../../actions/workflows/gds.yaml/badge.svg)](../../actions/workflows/gds.yaml) [![Datasheet](../../actions/workflows/docs.yaml/badge.svg)](../../actions/workflows/docs.yaml)
 
